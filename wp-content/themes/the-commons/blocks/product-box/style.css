@@ -39,6 +39,11 @@
 .commons-product-box-cart form.cart {
     margin-bottom: 0;
 }
+/* Space between the variation dropdowns and the quantity / add to cart row.
+   (WooCommerce's own spacing for this only applies inside a product page's div.product.) */
+.commons-product-box-cart table.variations {
+    margin-bottom: 15px;
+}
 
 /* Editor preview: show the form, but don't let clicks submit it from inside the editor */
 .commons-product-box.is-preview .commons-product-box-cart {

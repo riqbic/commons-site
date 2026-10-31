@@ -1,5 +1,6 @@
 {
     "name": "product-box",
+    "version": "1.1",
     "title": "Product Box",
     "description": "A shop product (image, title, price) with its short description and add to cart button.",
     "style": "file:./style.css",

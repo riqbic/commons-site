@@ -242,6 +242,13 @@ img {
     .youtube-wide > div > iframe{
         width: 100%;
     }
+    /* All video embeds (YouTube, Vimeo, ...), with or without .youtube-wide:
+       never wider than their container. The iframe's width="500" attribute would otherwise stick out. */
+    .wp-block-embed.is-type-video,
+    .wp-block-embed.is-type-video .wp-block-embed__wrapper,
+    .wp-block-embed.is-type-video iframe {
+        max-width: 100%;
+    }
     .socials-container > .menu-item{
     font-size: 1rem !important;
 }
