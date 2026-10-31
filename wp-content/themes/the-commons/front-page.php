@@ -68,10 +68,12 @@
             <div class="grid-preview" id="paid-videos-preview">
                 <div class="block-header">
                     <h1 class="block-header-text">Video Feature</h1>
+                    <?php /* Play icon: not ready yet, styles are still in style.css (.block-header-play-icon)
                     <svg class="block-header-play-icon" viewBox="0 0 36 24" aria-hidden="true">
                         <rect x="1" y="1" width="34" height="22" rx="5" />
                         <polygon points="15,7.5 23,12 15,16.5" />
                     </svg>
+                    */ ?>
                 </div>
                 <?php 
                         //Query 5 most recent videos for the carousel
