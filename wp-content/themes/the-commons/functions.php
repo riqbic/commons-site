@@ -1,7 +1,7 @@
 <?php
 add_action('wp_enqueue_scripts','commons_theme_assets');
 function commons_theme_assets() {
-    $version = '1.67'; //For cache busting css/js
+    $version = '1.70'; //For cache busting css/js
     //Theme CSS
     wp_enqueue_style( 'style', get_stylesheet_uri(), false, $version, 'all' );
     //Theme JS
@@ -368,6 +368,8 @@ add_theme_support( 'post-thumbnails' );
 //Add ACF Options page 
 if(function_exists('get_field')) {
     require( get_template_directory() .'/includes/acf.php' );
+    //Cart page "add this video for X% off" offer (fields are set on each product)
+    require( get_template_directory() .'/includes/bundle-offer.php' );
 }
 
 function get_latest_post_link(){

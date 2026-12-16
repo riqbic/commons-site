@@ -1,0 +1,165 @@
+{
+    "key": "group_6710c3a5b7d21",
+    "title": "Bundle offer",
+    "fields": [
+        {
+            "key": "field_6710c3a5b7d23",
+            "label": "Offered product",
+            "name": "bundle_offer_product",
+            "aria-label": "",
+            "type": "post_object",
+            "instructions": "The product to offer at a discount on the cart page when this product is in the cart. Must not be a variable product.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "product"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": "",
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 1,
+            "bidirectional": 0,
+            "ui": 1,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_6710c3a5b7d22",
+            "label": "Message",
+            "name": "bundle_offer_message",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Shown above the offer for the offered product.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6710c3a5b7d25",
+            "label": "Discount",
+            "name": "bundle_offer_discount",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Percent off the offered product. Leave empty or 0 to turn this offer off.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 50,
+            "min": 0,
+            "max": 100,
+            "placeholder": "",
+            "step": "",
+            "prepend": "",
+            "append": "%"
+        },
+        {
+            "key": "field_6710c3a5b7d24",
+            "label": "Backup product",
+            "name": "bundle_offer_backup_product",
+            "aria-label": "",
+            "type": "post_object",
+            "instructions": "Offered instead if the customer already owns the offered product, or it's already in their cart.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "product"
+            ],
+            "post_status": [
+                "publish"
+            ],
+            "taxonomy": "",
+            "return_format": "id",
+            "multiple": 0,
+            "allow_null": 1,
+            "bidirectional": 0,
+            "ui": 1,
+            "bidirectional_target": []
+        },
+        {
+            "key": "field_6710c3a5b7d26",
+            "label": "Backup message",
+            "name": "bundle_offer_backup_message",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Shown above the offer for the backup product.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_6710c3a5b7d27",
+            "label": "Backup discount",
+            "name": "bundle_offer_backup_discount",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Percent off the backup product. Leave empty or 0 to turn the backup offer off.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 50,
+            "min": 0,
+            "max": 100,
+            "placeholder": "",
+            "step": "",
+            "prepend": "",
+            "append": "%"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "product"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1791244800
+}

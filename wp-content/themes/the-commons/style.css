@@ -2116,3 +2116,88 @@ ul.products li.product a .price,
 .hover-image-preview.is-visible {
     display: block;
 }
+
+/* Cart page bundle offer (includes/bundle-offer.php), above "Proceed to checkout" */
+/* Grid so the same markup can be rearranged on mobile. The body and form wrappers use
+   display: contents, so the message, offer text, thumbnail and button are all grid items.
+   Desktop:  thumbnail | message message
+             thumbnail | offer   button */
+.commons-bundle-offer {
+    display: grid;
+    grid-template-columns: 59px 1fr auto;
+    grid-template-areas:
+        "thumb message message"
+        "thumb text       text"
+        "button button  button";
+    column-gap: 15px;
+    row-gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+    text-align: left;
+    font-family: "LibreFranklin", sans-serif;
+}
+.commons-bundle-offer:not(:has(.commons-bundle-offer-message)) {
+    grid-template-areas: "thumb text button";
+}
+.commons-bundle-offer-body,
+.commons-bundle-offer-form {
+    display: contents;
+}
+/* Same 59px square as the cart's other product thumbnails */
+.commons-bundle-offer-thumb {
+    grid-area: thumb;
+    width: 59px;
+    height: 59px;
+    align-self: flex-start;
+}
+.commons-bundle-offer-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    margin: 0;
+}
+/* A div (not a <p>), so the theme's smaller paragraph size doesn't apply */
+.commons-bundle-offer-message {
+    grid-area: message;
+}
+.commons-bundle-offer-text {
+    grid-area: text;
+}
+/* Long selector to beat the theme's shared WooCommerce button rule */
+.woocommerce .commons-bundle-offer .commons-bundle-offer-form button.button {
+    grid-area: button;
+    margin: 0;
+}
+
+/* Mobile:  message   message
+            offer     offer
+            thumbnail button
+   The thumbnail and button share one fixed height (44px) so they always match. */
+@media (max-width: 768px) {
+    .commons-bundle-offer {
+        grid-template-columns: 44px 1fr;
+        grid-template-areas:
+            "message message"
+            "text    text"
+            "thumb   button";
+    }
+    .commons-bundle-offer:not(:has(.commons-bundle-offer-message)) {
+        grid-template-areas:
+            "text  text"
+            "thumb button";
+    }
+    .commons-bundle-offer-thumb {
+        width: 44px;
+        height: 44px;
+    }
+    .woocommerce .commons-bundle-offer .commons-bundle-offer-form button.button {
+        box-sizing: border-box;
+        height: 44px;
+        padding-top: 0;
+        padding-bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}

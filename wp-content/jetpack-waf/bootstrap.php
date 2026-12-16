@@ -4,11 +4,11 @@ if ( defined( 'DISABLE_JETPACK_WAF' ) && DISABLE_JETPACK_WAF ) return;
 define( 'JETPACK_WAF_MODE', 'silent' );
 define( 'JETPACK_WAF_SHARE_DATA', false );
 define( 'JETPACK_WAF_SHARE_DEBUG_DATA', false );
-define( 'JETPACK_WAF_DIR', '/nas/content/live/commonsparkour/wp-content/jetpack-waf' );
-define( 'JETPACK_WAF_WPCONFIG', '/nas/content/live/commonsparkour/wp-content/../wp-config.php' );
+define( 'JETPACK_WAF_DIR', 'C:\\Users\\duker\\Local Sites\\the-commons\\app\\public/wp-content/jetpack-waf' );
+define( 'JETPACK_WAF_WPCONFIG', 'C:\\Users\\duker\\Local Sites\\the-commons\\app\\public/wp-content/../wp-config.php' );
 define( 'JETPACK_WAF_ENTRYPOINT', 'rules/rules.php' );
 ( static function () {
-	$classmap_file = '/nas/content/live/commonsparkour/wp-content/plugins/jetpack/vendor/composer/autoload_classmap.php';
+	$classmap_file = 'C:\\Users\\duker\\Local Sites\\the-commons\\app\\public\\wp-content\\plugins\\jetpack/vendor/composer/autoload_classmap.php';
 	if ( ! is_file( $classmap_file ) ) {
 		return;
 	}
