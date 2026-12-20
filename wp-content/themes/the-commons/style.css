@@ -532,7 +532,9 @@ a.restriction-message-link:hover {
     height: 92px;
     background-color: white;
     border-bottom: 1px solid black;
-    z-index: 2;
+    /* The mobile menu lives inside this header, so this sets the menu's layer for the whole page.
+       Above WooCommerce's loading overlays (z-index 1000) and anything plugins layer on checkout. */
+    z-index: 1001;
 }
 
 .menu-extras-mobile{
