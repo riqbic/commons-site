@@ -15,12 +15,12 @@ if ( post_password_required() ) {
             <?php
             $comments_number = get_comments_number();
             if ( '1' === $comments_number ) {
-                printf( _x( 'One Response to &ldquo;%s&rdquo;', 'comments title', 'textdomain' ), get_the_title() );
+                printf( _x( 'One Response to %s', 'comments title', 'textdomain' ), get_the_title() );
             } else {
                 printf(
                     _nx(
-                        '%1$s Response to &ldquo;%2$s&rdquo;',
-                        '%1$s Responses to &ldquo;%2$s&rdquo;',
+                        '%1$s Response to %2$s',
+                        '%1$s Responses to %2$s',
                         $comments_number,
                         'comments title',
                         'textdomain'
