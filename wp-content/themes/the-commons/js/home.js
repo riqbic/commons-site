@@ -233,6 +233,27 @@ jQuery.extend(jQuery.fn, {
             $('body').removeClass('noscroll');
         }
 
+        //Interview Title "Jump to comments": scroll the popout itself to the comments.
+        //A plain #comments link would change the URL hash, which fires popstate and reloads the popout.
+        $('#popout-container').on('click', '.interview-jump-link', function(e) {
+            var target = document.querySelector('#popout-container #comments');
+            if (!target) return;
+            e.preventDefault();
+            //find the element that actually scrolls (the article column on desktop, the whole popout on mobile)
+            var scroller = target.parentElement;
+            while (scroller && scroller !== document.body) {
+                var overflowY = window.getComputedStyle(scroller).overflowY;
+                if ((overflowY === 'auto' || overflowY === 'scroll') && scroller.scrollHeight > scroller.clientHeight) break;
+                scroller = scroller.parentElement;
+            }
+            if (!scroller || scroller === document.body) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                return;
+            }
+            var top = target.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 10;
+            scroller.scrollTo({ top: top, behavior: 'smooth' });
+        });
+
         //load the post in the popout contain when it's sidebar item is clicked
         $('#popout-container').on('click','.blog-sidebar .blog-item',function(e) {
             e.stopPropagation();

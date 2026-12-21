@@ -1,0 +1,30 @@
+/* Interview Title block (blocks/interview-title) */
+.interview-title-block {
+    width: 100%;
+    margin: 10px 0;
+}
+
+/* Normal body text (a <p>, like the comment row), just bold */
+.interview-title-heading {
+    font-weight: 700;
+    color: #000;
+    margin: 0;
+}
+
+.interview-title-rule {
+    border: none;
+    border-top: 1px solid #000;
+    margin: 4px 0 6px;
+}
+
+/* A <p>, so it gets the theme's normal body text size. Count on the left, link on the right. */
+.interview-title-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+}
+.interview-title-count {
+    color: #000;
+}

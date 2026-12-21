@@ -1,0 +1,26 @@
+{
+    "name": "interview-title",
+    "title": "Interview Title",
+    "description": "\"Interview\" with a rule under it, the comment count, and a link that jumps to the comments.",
+    "version": "1.1",
+    "style": "file:./style.css",
+    "category": "tcb-blocks",
+    "icon": "format-chat",
+    "apiVersion": 2,
+    "keywords": ["interview", "comments", "title"],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "interview-title.php"
+    },
+    "supports": {
+        "align": false,
+        "anchor": false,
+        "html": false,
+        "multiple": false,
+        "color": {
+            "text": false,
+            "background": false,
+            "link": false
+        }
+    }
+}

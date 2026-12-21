@@ -1,7 +1,7 @@
 <?php
 add_action('wp_enqueue_scripts','commons_theme_assets');
 function commons_theme_assets() {
-    $version = '1.71'; //For cache busting css/js
+    $version = '1.72'; //For cache busting css/js
     //Theme CSS
     wp_enqueue_style( 'style', get_stylesheet_uri(), false, $version, 'all' );
     //Theme JS
@@ -296,10 +296,18 @@ function load_commons_blog_post($paged = NULL) {
     $date = get_the_date("l F j, Y", $post_id);
     //WooCommerce doesn't register its blocks on AJAX requests anymore; do it so in-article products render
     commons_register_woocommerce_blocks_for_ajax();
+    //Set up this post as the current post while rendering, so blocks that read it
+    //(e.g. the Interview Title comment count) get this post and not nothing
+    global $post;
+    $post = get_post( absint( $post_id ) );
+    if ( $post ) {
+        setup_postdata( $post );
+    }
     //Note which styles are queued before rendering, so we can send back the ones the post's blocks add
     $styles_before = wp_styles()->queue;
     $the_content = apply_filters('the_content', get_post_field('post_content', $post_id));
     $post_styles = commons_get_block_styles_since( $styles_before );
+    wp_reset_postdata();
 
     //only display author and date for articles
     /*if( in_category(31, $post_id) ){
@@ -354,6 +362,7 @@ add_action( 'init', 'register_acf_blocks' );
 function register_acf_blocks() {
     register_block_type( __DIR__ . '/blocks/blog-caption' );
     register_block_type( __DIR__ . '/blocks/product-box' );
+    register_block_type( __DIR__ . '/blocks/interview-title' );
 }
 
 //Remove admin bar for all users
